@@ -1206,7 +1206,7 @@
     <div class="section-nav">
         <h3 class="section-nav-title">目录</h3>
         <ul class="section-nav-list">
-            <li class="section-nav-item" data-target="header"><span style="font-weight: bold; color: rgb(165, 215, 255);">首页</span></li>
+            <li class="section-nav-item active" data-target="header"><span style="font-weight: bold; color: rgb(165, 215, 255);">首页</span></li>
             <li class="section-nav-item" data-target="about"><span style="font-weight: bold; color: rgb(165, 215, 255);">简介</span></li>
             <li class="section-nav-item" data-target="experience"><span style="font-weight: bold; color: rgb(165, 215, 255);">经历</span></li>
             <li class="section-nav-item" data-target="skills"><span style="font-weight: bold; color: rgb(165, 215, 255);">技能</span></li>
@@ -1698,18 +1698,29 @@
                 navItems.forEach(item => {
                     const targetId = item.getAttribute('data-target');
                     item.classList.remove('active');
-                    if (activeSection && targetId === activeSection.id) {
+
+                    if (!activeSection) return;
+
+                    // 子项激活：section- 开头的精确匹配
+                    if (targetId === activeSection.id) {
                         item.classList.add('active');
-                        if (targetId.startsWith('section-')) {
-                            const projectsNavItem = document.querySelector('.section-nav-item[data-target="projects"]');
-                            if (projectsNavItem) projectsNavItem.classList.add('active');
-                        }
+                    }
+
+                    // 子项激活时，父级"项目"也高亮
+                    if (activeSection.id.startsWith('section-') && targetId === 'projects') {
+                        item.classList.add('active');
+                    }
+
+                    // 滚动到"项目"大区块但还没到子项时，父级高亮
+                    if (targetId === 'projects' && activeSection.id === 'projects') {
+                        item.classList.add('active');
                     }
                 });
             }
 
             window.addEventListener('scroll', () => requestAnimationFrame(highlightNavOnScroll));
-            highlightNavOnScroll();
+            // 延迟初始调用，等布局渲染完成
+            setTimeout(highlightNavOnScroll, 200);
         });
     </script>
 
