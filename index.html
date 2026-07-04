@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杜嘉鑫 - AI 产品经理作品集</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #090b10;
+            --panel: rgba(16, 20, 29, 0.76);
+            --panel-strong: rgba(20, 25, 36, 0.92);
+            --line: rgba(160, 190, 220, 0.14);
+            --text: #eef4fb;
+            --muted: #98a7b8;
+            --soft: #c7d3df;
+            --blue: #7bc7ff;
+            --cyan: #72ffe2;
+            --violet: #b99cff;
+            --gold: #f0cf8a;
+            --shadow: 0 24px 90px rgba(0, 0, 0, 0.38);
+        }
+
+        /* ===== 鼠标轨迹 ===== */
+        .cursor-trail {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(52, 152, 219, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: cursorFade 0.8s forwards;
+        }
+
+        @keyframes cursorFade {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(0.1);
+                opacity: 0;
+            }
+        }
+
+        body {
+            font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 20% 8%, rgba(123, 199, 255, 0.13), transparent 28%),
+                radial-gradient(circle at 78% 18%, rgba(185, 156, 255, 0.10), transparent 30%),
+                linear-gradient(180deg, #070910 0%, #0b0f16 48%, #080a0f 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== 第一部分：头部区域 ===== */
+        #header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-shell {
+            width: min(1080px, calc(100vw - 48px));
+            margin: 0 auto;
+            padding: 68px 54px;
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            background:
+                linear-gradient(145deg, rgba(15, 20, 32, 0.86), rgba(8, 11, 17, 0.58)),
+                radial-gradient(circle at 50% 0%, rgba(123, 199, 255, 0.12), transparent 46%);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            color: var(--blue);
+            font-size: 13px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .hero-kicker::before,
+        .hero-kicker::after {
+            content: '';
+            width: 34px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(123, 199, 255, 0.75));
+        }
+
+        .hero-kicker::after {
+            background: linear-gradient(90deg, rgba(123, 199, 255, 0.75), transparent);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-gap: 10px;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 34px auto 0;
+            max-width: 920px;
+        }
+
+        .hero-metric {
+            min-height: 110px;
+            padding: 18px 16px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.035);
+            text-align: left;
+        }
+
+        .metric-value {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .metric-label {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .profile-image {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 300px;
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .pi-1 { background-color: #2c3e50; background-image: linear-gradient(135deg, #2c3e50, #3498db); }
+        .pi-2 { background-color: #34495e; background-image: linear-gradient(135deg, #34495e, #2ecc71); }
+        .pi-3 { background-color: #2c3e50; background-image: linear-gradient(135deg, #2c3e50, #e74c3c); }
+        .pi-4 { background-color: #34495e; background-image: linear-gradient(135deg, #34495e, #f39c12); }
+
+        .profile-image:hover {
+            border: 2px solid #fff;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-10px) scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .author-name {
+            font-size: clamp(54px, 8vw, 104px);
+            line-height: 0.95;
+            margin-bottom: 22px;
+            letter-spacing: -0.04em;
+            background: linear-gradient(100deg, #eef7ff, #7bc7ff 42%, #b99cff 76%, #f0cf8a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .author-description {
+            font-family: monospace;
+            margin: 26px auto 0;
+            color: #c9d4df;
+            font-size: 16px;
+            max-width: 800px;
+            padding: 18px 20px;
+            border: 1px solid rgba(123, 199, 255, 0.16);
+            border-radius: 16px;
+            background: rgba(2, 7, 15, 0.48);
+            text-align: left;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background-color: #fff;
+            margin-left: 2px;
+            vertical-align: middle;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .social-icon {
+            min-width: 128px;
+            height: 44px;
+            padding: 0 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(123, 199, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--soft);
+            text-decoration: none;
+            transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
+            font-size: 13px;
+            letter-spacing: 0.08em;
+        }
+
+        .social-icon:hover {
+            background-color: rgba(123, 199, 255, 0.12);
+            border-color: rgba(123, 199, 255, 0.55);
+            transform: translateY(-2px);
+        }
+
+        /* ===== 第二部分：关于我 ===== */
+        #about {
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            gap: 60px;
+        }
+
+        .about-image {
+            flex: 0 0 300px;
+            height: 500px;
+            background:
+                linear-gradient(160deg, rgba(123, 199, 255, 0.22), rgba(185, 156, 255, 0.12)),
+                radial-gradient(circle at 50% 20%, rgba(114, 255, 226, 0.18), transparent 34%),
+                #0b1018;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            border-radius: 24px;
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: 'AI\\A Product\\A Manager';
+            white-space: pre;
+            position: absolute;
+            left: 28px;
+            bottom: 28px;
+            color: rgba(238, 244, 251, 0.82);
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+        }
+
+        .about-content {
+            padding: 36px;
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            background: var(--panel);
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.20);
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            color: var(--soft);
+            font-size: 16px;
+        }
+
+        /* ===== 第三部分：经历 ===== */
+        #experience {
+            padding: 100px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .experience-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .work-experience,
+        .education {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .timeline-heading {
+            font-size: 24px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            color: #fff;
+        }
+
+        .timeline-heading i {
+            margin-right: 10px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(123, 199, 255, 0.7), rgba(185, 156, 255, 0.14));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(-30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--blue);
+            box-shadow: 0 0 22px rgba(123, 199, 255, 0.7);
+        }
+
+        .timeline-item.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(1).animate { transition-delay: 0.1s; }
+        .timeline-item:nth-child(2).animate { transition-delay: 0.3s; }
+        .timeline-item:nth-child(3).animate { transition-delay: 0.5s; }
+        .timeline-item:nth-child(4).animate { transition-delay: 0.7s; }
+        .timeline-item:nth-child(5).animate { transition-delay: 0.9s; }
+        .timeline-item:nth-child(6).animate { transition-delay: 1.1s; }
+        .timeline-item:nth-child(7).animate { transition-delay: 1.3s; }
+        .timeline-item:nth-child(8).animate { transition-delay: 1.5s; }
+        .timeline-item:nth-child(9).animate { transition-delay: 1.7s; }
+
+        .timeline-logo {
+            width: 50px;
+            height: 50px;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            background: rgba(123, 199, 255, 0.08);
+            border: 1px solid rgba(123, 199, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .timeline-company {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .timeline-period {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .timeline-position {
+            font-size: 16px;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .timeline-description {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .timeline-skills {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        /* ===== 第四部分：技能 ===== */
+        #skills {
+            padding: 100px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skills-heading {
+            font-size: 24px;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .skill-category {
+            background: var(--panel);
+            padding: 22px;
+            border-radius: 18px;
+            border: 1px solid var(--line);
+            transition: transform 0.3s ease;
+            min-height: 138px;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: rgba(123, 199, 255, 0.38);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+        }
+
+        .skill-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            margin-right: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            background:
+                radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.24), transparent 38%),
+                linear-gradient(135deg, rgba(123, 199, 255, 0.22), rgba(185, 156, 255, 0.14));
+            border: 1px solid rgba(123, 199, 255, 0.24);
+            color: #cfeaff;
+            font-size: 17px;
+            font-style: normal;
+            line-height: 1;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .skill-icon::before {
+            content: '✦';
+        }
+
+        .icon-ai::before { content: '✦'; }
+        .icon-biz::before { content: '▦'; }
+        .icon-data::before { content: '⌁'; }
+        .icon-growth::before { content: '↗'; }
+        .icon-doc::before { content: '□'; }
+        .icon-merchant::before { content: '⌂'; }
+        .icon-tool::before { content: '⚙'; }
+        .icon-llm::before { content: '◉'; }
+
+        .skill-category:nth-child(1) .skill-icon { color: #72ffe2; }
+        .skill-category:nth-child(2) .skill-icon { color: #7bc7ff; }
+        .skill-category:nth-child(3) .skill-icon { color: #f0cf8a; }
+        .skill-category:nth-child(4) .skill-icon { color: #9df0b8; }
+        .skill-category:nth-child(5) .skill-icon { color: #d7c7ff; }
+        .skill-category:nth-child(6) .skill-icon { color: #ffc7a1; }
+        .skill-category:nth-child(7) .skill-icon { color: #b6d7ff; }
+        .skill-category:nth-child(8) .skill-icon { color: #ffb3dc; }
+
+        .skill-category:nth-child(1) { --accent: rgba(114, 255, 226, 0.28); }
+        .skill-category:nth-child(2) { --accent: rgba(123, 199, 255, 0.28); }
+        .skill-category:nth-child(3) { --accent: rgba(240, 207, 138, 0.28); }
+        .skill-category:nth-child(4) { --accent: rgba(157, 240, 184, 0.28); }
+        .skill-category:nth-child(5) { --accent: rgba(215, 199, 255, 0.28); }
+        .skill-category:nth-child(6) { --accent: rgba(255, 199, 161, 0.28); }
+        .skill-category:nth-child(7) { --accent: rgba(182, 215, 255, 0.28); }
+        .skill-category:nth-child(8) { --accent: rgba(255, 179, 220, 0.28); }
+
+        .skill-category {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-category::after {
+            content: '';
+            position: absolute;
+            inset: auto 18px 0 18px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent, rgba(123, 199, 255, 0.24)), transparent);
+        }
+
+        .skill-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .skill-items {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* ===== 第五部分：项目 ===== */
+        #projects {
+            padding: 100px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .projects-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .project-section {
+            margin-bottom: 80px;
+            padding: 34px;
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            background:
+                linear-gradient(145deg, rgba(17, 22, 32, 0.82), rgba(8, 10, 16, 0.58));
+            box-shadow: 0 20px 70px rgba(0, 0, 0, 0.24);
+        }
+
+        .project-header {
+            margin-bottom: 30px;
+        }
+
+        .project-title {
+            font-size: 30px;
+            color: var(--text);
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .project-subtitle {
+            font-size: 16px;
+            color: var(--soft);
+            margin-bottom: 20px;
+            line-height: 1.5;
+            max-width: 920px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .project-tag {
+            background-color: rgba(123, 199, 255, 0.08);
+            color: #cfe7ff;
+            padding: 6px 11px;
+            border: 1px solid rgba(123, 199, 255, 0.16);
+            border-radius: 999px;
+            font-size: 12px;
+        }
+
+        .project-diagram {
+            background-color: rgba(255, 255, 255, 0.035);
+            border-radius: 18px;
+            border: 1px solid var(--line);
+            padding: 16px;
+            height: 300px;
+        }
+
+        .project-diagram2 {
+            background-color: #121212;
+            border-radius: 5px;
+            padding: 15px;
+            height: 300px;
+        }
+
+        .project-diagram-title {
+            font-size: 14px;
+            color: #999;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .project-image {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 250px;
+            border-radius: 3px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+        }
+
+        .project-image-tall {
+            height: 300px;
+        }
+
+        /* ===== 图片库样式 ===== */
+        .gallery-toggle-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #1e1e1e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: fit-content;
+        }
+
+        .gallery-toggle-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .image-gallery {
+            display: none;
+            width: 100%;
+            padding: 20px 0;
+            overflow: hidden;
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            transition: all 0.5s ease;
+            margin: 0 auto;
+            max-width: 1200px;
+        }
+
+        .image-gallery.active {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            animation: fadeIn 0.5s ease;
+            margin: 0 auto;
+            max-width: 1200px;
+        }
+
+        .gallery-item {
+            width: calc(33.333% - 20px);
+            max-width: 300px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #2a2a2a;
+            min-height: 150px;
+        }
+
+        .gallery-fold-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .gallery-fold-btn {
+            padding: 10px 20px;
+            background-color: #1e1e1e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .gallery-fold-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .gallery-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        /* ===== 灯箱样式 ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .lightbox.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox-content {
+            display: block;
+            margin: auto;
+            max-width: 90%;
+            max-height: 80vh;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .lightbox-caption {
+            margin: auto;
+            width: 80%;
+            max-width: 700px;
+            text-align: center;
+            color: white;
+            padding: 10px 0;
+            height: 50px;
+        }
+
+        /* ===== 侧边目录导航 ===== */
+        .section-nav {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #121212;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            z-index: 100;
+            text-align: center;
+            min-width: 120px;
+            border-radius: 8px;
+        }
+
+        .section-nav-title {
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        .section-nav-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+
+        .section-nav-item {
+            padding: 8px 15px;
+            margin: 5px 0;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            color: #f0f0f0;
+            text-align: center;
+            width: 100%;
+        }
+
+        .section-nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .section-nav-item.active {
+            background-color: #26334d;
+            color: white;
+            font-weight: bold;
+        }
+
+        .sub-nav-item {
+            font-size: 14px !important;
+            padding: 6px 15px 6px 25px !important;
+            color: #bbb !important;
+            margin: 2px 0 !important;
+        }
+
+        .sub-nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+            color: #ddd !important;
+        }
+
+        .sub-nav-item.active {
+            background-color: #26334d !important;
+            color: white !important;
+            font-weight: normal !important;
+        }
+
+        /* ===== 粒子背景 ===== */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* ===== 矩阵雨效果 ===== */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: #000;
+        }
+
+        .matrix-char {
+            position: absolute;
+            color: rgb(123, 226, 255);
+            font-family: monospace;
+            font-size: 28px;
+            animation: matrixFall linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes matrixFall {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        /* ===== 扫描线 ===== */
+        .scan-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            background: linear-gradient(
+                transparent 0%,
+                rgba(0, 255, 0, 0.03) 50%,
+                transparent 100%
+            );
+            background-size: 100% 4px;
+            animation: scanMove 0.1s linear infinite;
+        }
+
+        @keyframes scanMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 4px; }
+        }
+
+        /* ===== 数据流 ===== */
+        .data-stream {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom,
+                transparent 0%,
+                #84daff 50%,
+                transparent 100%);
+            animation: dataFlow 2s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes dataFlow {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        /* ===== 鼠标光晕 ===== */
+        .cursor-glow {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(52, 152, 219, 0.8) 0%, rgba(52, 152, 219, 0.4) 30%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen;
+            transition: transform 0.1s ease;
+        }
+
+        .cursor-glow::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(52, 152, 219, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 0.4;
+            }
+        }
+
+        /* ===== 霓虹悬浮效果 ===== */
+        .neon-hover {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .neon-hover:hover::before {
+            left: 100%;
+        }
+
+        .neon-hover:hover {
+            box-shadow:
+                0 0 20px rgba(52, 152, 219, 0.6),
+                0 0 40px rgba(52, 152, 219, 0.4),
+                0 0 60px rgba(52, 152, 219, 0.2);
+            transform: translateY(-5px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .placeholder-area {
+            height: 300px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d6ecff;
+            font-size: 22px;
+            font-weight: 800;
+            text-align: center;
+            padding: 28px;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(123, 199, 255, 0.18), transparent 52%),
+                linear-gradient(135deg, rgba(26, 26, 46, 0.96), rgba(22, 33, 62, 0.82));
+            border: 1px solid rgba(123, 199, 255, 0.18);
+        }
+
+        .section-nav {
+            background: rgba(10, 14, 22, 0.74);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(14px);
+        }
+
+        .scan-lines {
+            opacity: 0.32;
+        }
+
+        .matrix-char {
+            opacity: 0.36;
+        }
+
+        /* ===== 响应式设计 ===== */
+        @media screen and (max-width: 768px) {
+            #header {
+                min-height: auto;
+                padding: 72px 0 48px;
+            }
+
+            .hero-shell {
+                width: min(100% - 28px, 680px);
+                padding: 42px 24px;
+                border-radius: 22px;
+            }
+
+            .hero-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .social-icons {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .social-icon {
+                min-width: calc(50% - 8px);
+            }
+
+            .section-nav {
+                display: none;
+            }
+
+            .profile-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-container {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .about-image {
+                margin-right: 0;
+                margin-bottom: 30px;
+                flex: 0 0 260px;
+                width: 100%;
+                height: 260px;
+            }
+
+            .experience-container {
+                flex-direction: column;
+            }
+
+            .work-experience,
+            .education {
+                flex: 0 0 100%;
+            }
+
+            .education {
+                margin-top: 50px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-content {
+                grid-template-columns: 1fr;
+            }
+
+            .project-section {
+                padding: 24px;
+                border-radius: 22px;
+            }
+
+            .gallery-item {
+                width: calc(50% - 15px);
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .author-name {
+                font-size: 58px;
+            }
+
+            .hero-metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .social-icon {
+                min-width: 100%;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.001ms !important;
+            }
+
+            .matrix-bg,
+            .scan-lines,
+            .data-stream,
+            .cursor-glow {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 矩阵雨背景 -->
+    <div class="matrix-bg" id="matrixBg"></div>
+
+    <!-- 粒子背景 -->
+    <div id="particles-js"></div>
+
+    <!-- 扫描线 -->
+    <div class="scan-lines"></div>
+
+    <!-- 数据流 -->
+    <div class="data-stream"></div>
+
+    <!-- ===== 侧边导航 ===== -->
+    <div class="section-nav">
+        <h3 class="section-nav-title">目录</h3>
+        <ul class="section-nav-list">
+            <li class="section-nav-item" data-target="header"><span style="font-weight: bold; color: rgb(165, 215, 255);">首页</span></li>
+            <li class="section-nav-item" data-target="about"><span style="font-weight: bold; color: rgb(165, 215, 255);">简介</span></li>
+            <li class="section-nav-item" data-target="experience"><span style="font-weight: bold; color: rgb(165, 215, 255);">经历</span></li>
+            <li class="section-nav-item" data-target="skills"><span style="font-weight: bold; color: rgb(165, 215, 255);">技能</span></li>
+            <li class="section-nav-item" data-target="projects"><span style="font-weight: bold; color: rgb(165, 215, 255);">项目</span></li>
+            <li class="section-nav-item sub-nav-item" data-target="section-paper">└ AI产品</li>
+            <li class="section-nav-item sub-nav-item" data-target="section-ai-application">└ B端平台</li>
+            <li class="section-nav-item sub-nav-item" data-target="section-game-dev">└ 数据产品</li>
+        </ul>
+    </div>
+
+    <!-- ===== 第一部分：头部 ===== -->
+    <section id="header">
+        <div class="hero-shell">
+            <div class="hero-kicker">AI Product Manager Portfolio</div>
+            <h1 class="author-name">杜嘉鑫</h1>
+            <p><span style="color: #dce8f5;">武汉大学 27届硕士｜AI 产品经理｜可立即到岗</span></p>
+            <p style="margin-top: 8px;"><span style="color: #98a7b8;">以终为始｜知彼解己｜不断更新</span></p>
+            <div style="white-space: pre;"></div>
+            <div class="author-description">
+                <span style="color: #5f5f5f;">const</span> <span style="color: #7986cb;">Dujiaxin</span>: <span
+                    style="color: #64b5f6;">Array</span>&lt;<span style="color: #81c784;">Ingredient</span>&gt; = [
+                <br />
+                <span style="color: #ef5350;">AI Product Manager</span>, <span style="color: #ff7043;">Data Thinker</span>,
+                <span style="color: #42a5f5;">B-side Builder</span>, <span style="color: #66bb6a;">UX Explorer</span>,
+                <br />
+                <span style="color: #ec407a;">Prompt Engineer</span>, <span style="color: #ab47bc;">Business Analyst</span>, <span
+                    style="color: #999;">...</span><span style="color: #7e57c2;">shipToImpact</span>,
+                <br />
+                ];
+            </div>
+            <div class="social-icons">
+                <a href="mailto:570471583@qq.com" class="social-icon" aria-label="发送邮件">联系我</a>
+                <a href="#experience" class="social-icon" aria-label="查看经历">经历</a>
+                <a href="#projects" class="social-icon" aria-label="查看项目">项目案例</a>
+                <a href="#skills" class="social-icon" aria-label="查看技能">能力栈</a>
+            </div>
+            <div class="hero-metrics">
+                <div class="hero-metric">
+                    <span class="metric-value">AI + B端</span>
+                    <span class="metric-label">智能体平台、AI硬件、商家产品与经营诊断</span>
+                </div>
+                <div class="hero-metric">
+                    <span class="metric-value">0-1</span>
+                    <span class="metric-label">从场景定义、PRD、原型到上线验证闭环</span>
+                </div>
+                <div class="hero-metric">
+                    <span class="metric-value">数据驱动</span>
+                    <span class="metric-label">SQL / Python / BI / 指标体系与效果复盘</span>
+                </div>
+                <div class="hero-metric">
+                    <span class="metric-value">业务结果</span>
+                    <span class="metric-label">效率提升、转化增长、留存优化与体验治理</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 第二部分：关于我 ===== -->
+    <section id="about">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-image"></div>
+                <div class="about-content">
+                    <h2>你好，我是杜嘉鑫。</h2>
+                    <p>武汉大学电子商务硕士在读，方向聚焦 AI 产品、B 端复杂业务抽象与数据驱动增长。我习惯从真实业务问题出发，把用户场景、平台能力、数据反馈和商业目标串成可落地的产品闭环。</p>
+                    <p>在京东 JoyInside，我参与 AI 硬件产品入口与硬件智能体 PaaS 平台建设，关注从设备接入、智能体配置、评测治理到商业化验证的全链路体验。</p>
+                    <p>在美团到店餐饮商家产品，我围绕商家基础信息治理、AI 采集、评价诊断与竞对透视，处理高并发、多角色、强业务约束下的 B 端产品问题。</p>
+                    <p>我擅长把复杂流程拆成可配置、可度量、可迭代的产品方案，也能使用 SQL / Python 完成数据分析，用指标反馈推动下一轮产品决策。</p>
+                    <p>这个网站整理了我的产品经历、方法论与项目案例。关键词是：AI、数据、B 端、商业闭环、体验细节。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 第三部分：经历 ===== -->
+    <section id="experience">
+        <div class="container">
+            <div class="experience-container">
+                <div class="work-experience">
+                    <h2 class="timeline-heading">⚒ 工作经历</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-logo">JD</div>
+                            <div class="timeline-company"><span style="color: #b3ddff;">京东 JoyInside</span></div>
+                            <div class="timeline-period">2026年01月-至今</div>
+                            <div class="timeline-company">AI 产品经理</div>
+                            <div class="timeline-description">负责 JoyInside 平台能力建设，共建 B 端产业带，验证 C 端 AI 硬件商业闭环。</div>
+                            <div class="timeline-skills">关键词: AI硬件, PaaS平台, 智能体配置, RAG, 国际化</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-logo">MT</div>
+                            <div class="timeline-company"><span style="color: #b3ddff;">美团 到店餐饮商家产品</span></div>
+                            <div class="timeline-period">2025年07月-2026年01月</div>
+                            <div class="timeline-company">AI 产品经理</div>
+                            <div class="timeline-description">负责商家端基础能力建设，推动 AI 信息采集、评价诊断和同行对比等产品落地。</div>
+                            <div class="timeline-skills">关键词: 商家产品, AI Agent, OCR, 评价诊断, 数据可视化</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-logo">XY</div>
+                            <div class="timeline-company"><span style="color: #b3ddff;">武汉乡遇企业管理有限公司</span></div>
+                            <div class="timeline-period">2024年05月-2024年09月</div>
+                            <div class="timeline-company">产品经理</div>
+                            <div class="timeline-description">搭建商家经营能力洞察类大模型应用，落地 AI 智能文案、评论回复 Agent 与运营 BI 看板。</div>
+                            <div class="timeline-skills">关键词: Prompt调优, BI看板, SQL, 商家经营, 评论治理</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-logo">CM</div>
+                            <div class="timeline-company"><span style="color: #b3ddff;">中国移动武汉分公司</span></div>
+                            <div class="timeline-period">2023年06月-2023年10月</div>
+                            <div class="timeline-company">数据产品经理</div>
+                            <div class="timeline-description">参与数据资产价值评估与智能化治理，完成数据资产分类评估、画像分析与合规治理方案输出。</div>
+                            <div class="timeline-skills">关键词: 数据资产, 可视化报表, 机器学习, 合规治理</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="education">
+                    <h2 class="timeline-heading">🎓 教育经历</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-logo">WHU</div>
+                            <div class="timeline-company"><span style="color: #ca92ff;">武汉大学</span></div>
+                            <div class="timeline-period">2024年09月-2027年06月</div>
+                            <div class="timeline-position">硕士 电子商务</div>
+                            <div class="timeline-description">关注商务规则建模、信息系统分析与设计、数据驱动业务决策。</div>
+                        </div>
+                    </div>
+                    <div class="timeline" style="margin-top: 30px;">
+                        <div class="timeline-item">
+                            <div class="timeline-logo">WHU</div>
+                            <div class="timeline-company"><span style="color: #ca92ff;">武汉大学</span></div>
+                            <div class="timeline-period">2020年09月-2024年06月</div>
+                            <div class="timeline-position">本科 电子商务</div>
+                            <div class="timeline-description">GPA 3.5 / 4.0，专业成绩前 30%。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 第四部分：技能 ===== -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="skills-heading">🛠 技能</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-title"><i class="skill-icon icon-ai"></i> AI 产品设计</div>
+                    <div class="skill-items">(AI Agent, RAG, Prompt调优, 评测体系, Badcase治理)</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-title"><i class="skill-icon icon-biz"></i> B端产品抽象</div>
+                    <div class="skill-items">(业务建模, 权限流程, SaaS工具, 平台能力封装)</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-title"><i class="skill-icon icon-data"></i> 数据分析</div>
+                    <div class="skill-items">(SQL, Python, Pandas, SPSS, 指标体系, BI看板)</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-title"><i class="skill-icon icon-growth"></i> 用户体验与增长</div>
+                    <div class="skill-items">(用户旅程, 转化漏斗, 留存分析, 触达策略)</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-title"><i class="skill-icon icon-doc"></i> 产品文档</div>
+                    <div class="skill-items">(PRD, 流程图, 原型图, 需求拆解, 项目推进)</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-title"><i class="skill-icon icon-merchant"></i> 商家产品</div>
+                    <div class="skill-items">(经营诊断, 评价治理, 信息采集, 竞对分析)</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-title"><i class="skill-icon icon-tool"></i> 工具栈</div>
+                    <div class="skill-items">(Figma, Axure, Notion, Excel, XMind, 飞书文档)</div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-title"><i class="skill-icon icon-llm"></i> AI工具</div>
+                    <div class="skill-items">(ChatGPT, Claude, DeepSeek, Cursor, Midjourney)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 第五部分：项目 ===== -->
+    <section id="projects">
+        <div class="projects-container">
+
+            <!-- 论文部分 -->
+            <h2 id="section-paper" class="skills-heading">
+                <div style="color: #72c7ff;">——————————————&emsp;AI 产品&emsp;——————————————</div>
+            </h2>
+
+            <!-- 论文项目1 -->
+            <div class="project-section">
+                <div class="project-header">
+                    <h2 class="project-title">JoyInside AI 星球小程序 0-1 建设</h2>
+                    <p class="skill-title">AI 硬件 C 端入口｜设备接入｜玩法引擎｜评测闭环｜欧洲出海</p>
+                    <p class="project-subtitle">面向多硬件厂商非标接入、配网失败率高、AI 体验缺少评测闭环等问题，抽象统一设备能力中间层，推动配网可视化、弱网诊断、通用玩法引擎与 AI Badcase 治理落地。</p>
+                    <div class="project-tags">
+                        <span class="project-tag">#AI硬件</span>
+                        <span class="project-tag">#IoT</span>
+                        <span class="project-tag">#RAG</span>
+                        <span class="project-tag">#国际化</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-diagram">
+                        <div class="project-diagram-title">产品链路：硬件接入 → 配网 → 玩法 → AI评测</div>
+                        <div class="project-image"></div>
+                    </div>
+                    <div class="placeholder-area">接入周期 2-3 周 → 3-5 天｜配网成功率 90%+｜DAU 活跃度 +40pp</div>
+                    <div class="gallery-container">
+                        <button class="gallery-toggle-btn" data-gallery="gallery1">查看更多图片 ↓</button>
+                        <div id="gallery1" class="image-gallery">
+                            <div class="gallery-item"><img src="https://placehold.co/400x300/1a1a2e/3498db?text=Device+Protocol" alt="设备协议标准化"></div>
+                            <div class="gallery-item"><img src="https://placehold.co/400x300/16213e/2ecc71?text=Gameplay+Engine" alt="通用玩法引擎"></div>
+                            <div class="gallery-item"><img src="https://placehold.co/400x300/0f3460/e74c3c?text=AI+Evaluation" alt="AI评测闭环"></div>
+                            <div class="gallery-fold-wrapper">
+                                <button class="gallery-fold-btn" data-gallery="gallery1">收起图片 ↑</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI应用部分 -->
+            <h2 id="section-ai-application" class="skills-heading">
+                <div style="color: #72c7ff;">——————————————&emsp;B端平台&emsp;——————————————</div>
+            </h2>
+
+            <!-- AI项目1 -->
+            <div class="project-section">
+                <div class="project-header">
+                    <h2 class="project-title">硬件智能体 PaaS 平台搭建</h2>
+                    <p class="skill-title">B 端自服务平台｜智能体零代码配置｜测试调优工作台</p>
+                    <p class="project-subtitle">围绕 JoyInside 初创期基础工具链缺失、内部定制交付重的问题，梳理企业入驻、设备接入、智能体配置、测试调优等链路，将模型能力封装为品牌方可自主配置的平台能力。</p>
+                    <div class="project-tags">
+                        <span class="project-tag">#PaaS</span>
+                        <span class="project-tag">#智能体</span>
+                        <span class="project-tag">#零代码</span>
+                        <span class="project-tag">#平台化</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-diagram">
+                        <div class="project-diagram-title">平台能力：入驻审核 → 设备接入 → 智能体搭建 → 测试调优</div>
+                        <div class="project-image project-image-tall"></div>
+                    </div>
+                    <div class="placeholder-area">释放 60%+ 定制化研发能力｜支持业务方 0 代码搭建语音智能体｜沉淀 50+ 标杆项目</div>
+                    <div class="gallery-container">
+                        <button class="gallery-toggle-btn" data-gallery="gallery2">查看更多图片 ↓</button>
+                        <div id="gallery2" class="image-gallery">
+                            <div class="gallery-item"><img src="https://placehold.co/400x300/1a1a2e/3498db?text=Agent+Builder" alt="智能体搭建工作台"></div>
+                            <div class="gallery-item"><img src="https://placehold.co/400x300/16213e/2ecc71?text=Device+Access" alt="设备接入流程"></div>
+                            <div class="gallery-item"><img src="https://placehold.co/400x300/0f3460/e74c3c?text=Testing+Workflow" alt="测试调优流程"></div>
+                            <div class="gallery-fold-wrapper">
+                                <button class="gallery-fold-btn" data-gallery="gallery2">收起图片 ↑</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 游戏开发部分 -->
+            <h2 id="section-game-dev" class="skills-heading">
+                <div style="color: #72c7ff;">——————————————&emsp;数据与商家产品&emsp;——————————————</div>
+            </h2>
+
+            <!-- 游戏项目1 -->
+            <div class="project-section">
+                <div class="project-header">
+                    <h2 class="project-title">商家评价基建重构与 AI 诊断产品</h2>
+                    <p class="skill-title">评价资产结构化｜AI 经营建议｜同行对比｜生态治理</p>
+                    <p class="project-subtitle">面向商家“有数据无结论”的经营分析瓶颈，将评价列表升级为 AI 诊断与经营建议，并从 0-1 规划同行对比可视化模块，帮助商家看清自己、摸清同行。</p>
+                    <div class="project-tags">
+                        <span class="project-tag">#商家产品</span>
+                        <span class="project-tag">#AI诊断</span>
+                        <span class="project-tag">#数据可视化</span>
+                        <span class="project-tag">#生态治理</span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-diagram">
+                        <div class="project-diagram-title">诊断链路：评价数据 → AI解析 → 经营建议 → 任务转化</div>
+                        <div class="project-image project-image-tall"></div>
+                    </div>
+                    <div class="placeholder-area">诊断采纳率 38%（+13pp）｜任务完成率 +20%｜核心功能使用率 65%</div>
+                    <div class="gallery-container">
+                        <button class="gallery-toggle-btn" data-gallery="gallery3">查看更多图片 ↓</button>
+                        <div id="gallery3" class="image-gallery">
+                            <div class="gallery-item"><img src="https://placehold.co/400x300/1a1a2e/3498db?text=AI+Diagnosis" alt="AI评价诊断"></div>
+                            <div class="gallery-item"><img src="https://placehold.co/400x300/16213e/2ecc71?text=Competitor+View" alt="同行对比视图"></div>
+                            <div class="gallery-item"><img src="https://placehold.co/400x300/0f3460/e74c3c?text=Merchant+Task" alt="商家优化任务"></div>
+                            <div class="gallery-item"><img src="https://placehold.co/400x300/2c3e50/f39c12?text=Appeal+Flow" alt="申诉流程重构"></div>
+                            <div class="gallery-item"><img src="https://placehold.co/400x300/34495e/9b59b6?text=Metric+Dashboard" alt="指标看板"></div>
+                            <div class="gallery-item"><img src="https://placehold.co/400x300/1a1a2e/1abc9c?text=Badcase+Loop" alt="Badcase闭环"></div>
+                            <div class="gallery-fold-wrapper">
+                                <button class="gallery-fold-btn" data-gallery="gallery3">收起图片 ↑</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== 灯箱容器 ===== -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <!-- ===== 粒子库 CDN ===== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+        // ===== 粒子背景初始化 =====
+        if (window.particlesJS) {
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#3498db' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5, random: false },
+                size: { value: 3, random: true },
+                line_linked: { enable: true, distance: 150, color: '#3498db', opacity: 0.4, width: 1 },
+                move: { enable: true, speed: 2, direction: 'none', random: false, straight: false, out_mode: 'out', bounce: false }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: { onhover: { enable: true, mode: 'grab' }, onclick: { enable: true, mode: 'push' }, resize: true },
+                modes: { grab: { distance: 140, line_linked: { opacity: 1 } }, push: { particles_nb: 4 } }
+            },
+            retina_detect: true
+        });
+        }
+    </script>
+
+    <script>
+        // ===== 矩阵雨背景 =====
+        (function() {
+            const matrixBg = document.getElementById('matrixBg');
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%^&*()_+-=[]{}|;:,.<>?/!~';
+            const charCount = 40;
+
+            for (let i = 0; i < charCount; i++) {
+                const span = document.createElement('span');
+                span.className = 'matrix-char';
+                span.textContent = chars[Math.floor(Math.random() * chars.length)];
+                span.style.left = Math.random() * 100 + '%';
+                span.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                span.style.animationDelay = Math.random() * 5 + 's';
+                span.style.fontSize = (Math.random() * 20 + 14) + 'px';
+                matrixBg.appendChild(span);
+            }
+
+            setInterval(() => {
+                const spans = matrixBg.querySelectorAll('.matrix-char');
+                spans.forEach(span => {
+                    span.textContent = chars[Math.floor(Math.random() * chars.length)];
+                });
+            }, 200);
+        })();
+    </script>
+
+    <script>
+        // ===== 打字机效果 =====
+        document.addEventListener('DOMContentLoaded', function () {
+            const authorDescription = document.querySelector('.author-description');
+
+            const prefixHTML = '<span style="color: #5f5f5f;">const</span> <span style="color: #7986cb;">Dujiaxin</span>: <span style="color: #64b5f6;">Array</span>&lt;<span style="color: #81c784;">Ingredient</span>&gt; = [<br/>';
+            const typeContent = '<span style="color: #ef5350;">AI Product Manager</span>, <span style="color: #ff7043;">Data Thinker</span>, <span style="color: #42a5f5;">B-side Builder</span>, <span style="color: #66bb6a;">UX Explorer</span>,<br/><span style="color: #ec407a;">Prompt Engineer</span>, <span style="color: #ab47bc;">Business Analyst</span>, <span style="color: #999;">...</span><span style="color: #7e57c2;">shipToImpact</span>,';
+            const suffixHTML = '<br/>];';
+
+            const splitContent = parseHTML(typeContent);
+            authorDescription.innerHTML = prefixHTML + '<span id="typing-text"></span>' + suffixHTML;
+
+            const typingText = document.getElementById('typing-text');
+            const cursor = document.createElement('span');
+            cursor.className = 'typing-cursor';
+            typingText.after(cursor);
+
+            let currentIndex = 0;
+            let currentHTML = '';
+            let isDeleting = false;
+
+            function typeEffect() {
+                if (!isDeleting) {
+                    if (currentIndex < splitContent.length) {
+                        currentHTML += splitContent[currentIndex];
+                        typingText.innerHTML = currentHTML;
+                        currentIndex++;
+                        setTimeout(typeEffect, 50);
+                    } else {
+                        isDeleting = true;
+                        setTimeout(typeEffect, 2000);
+                    }
+                } else {
+                    if (currentHTML.length > 0) {
+                        currentIndex--;
+                        currentHTML = '';
+                        for (let i = 0; i < currentIndex; i++) {
+                            currentHTML += splitContent[i];
+                        }
+                        typingText.innerHTML = currentHTML;
+                        setTimeout(typeEffect, 30);
+                    } else {
+                        isDeleting = false;
+                        currentIndex = 0;
+                        setTimeout(typeEffect, 500);
+                    }
+                }
+            }
+
+            function parseHTML(html) {
+                const temp = document.createElement('div');
+                temp.innerHTML = html;
+                return getHTMLAndTextNodes(temp);
+            }
+
+            function getHTMLAndTextNodes(element) {
+                let result = [];
+                if (element.nodeType === 1) {
+                    result.push('<' + element.nodeName.toLowerCase());
+                    for (let i = 0; i < element.attributes.length; i++) {
+                        const attr = element.attributes[i];
+                        result.push(' ' + attr.name + '="' + attr.value + '"');
+                    }
+                    result.push('>');
+                    for (let i = 0; i < element.childNodes.length; i++) {
+                        result = result.concat(getHTMLAndTextNodes(element.childNodes[i]));
+                    }
+                    result.push('</' + element.nodeName.toLowerCase() + '>');
+                } else if (element.nodeType === 3) {
+                    result = result.concat(element.nodeValue.split(''));
+                } else if (element.childNodes && element.childNodes.length > 0) {
+                    for (let i = 0; i < element.childNodes.length; i++) {
+                        result = result.concat(getHTMLAndTextNodes(element.childNodes[i]));
+                    }
+                }
+                return result;
+            }
+
+            setTimeout(typeEffect, 1000);
+        });
+    </script>
+
+    <script>
+        // ===== 侧边导航滚动监听 =====
+        document.addEventListener('DOMContentLoaded', function () {
+            const navItems = document.querySelectorAll('.section-nav-item');
+            const allSections = [
+                { id: 'header', element: document.getElementById('header') },
+                { id: 'about', element: document.getElementById('about') },
+                { id: 'experience', element: document.getElementById('experience') },
+                { id: 'skills', element: document.getElementById('skills') },
+                { id: 'projects', element: document.getElementById('projects') },
+                { id: 'section-paper', element: document.getElementById('section-paper') },
+                { id: 'section-ai-application', element: document.getElementById('section-ai-application') },
+                { id: 'section-game-dev', element: document.getElementById('section-game-dev') }
+            ].filter(section => section.element !== null);
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function () {
+                    const targetId = this.getAttribute('data-target');
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            function highlightNavOnScroll() {
+                const scrollPosition = window.scrollY + 150;
+                const sectionPositions = allSections.map(section => ({
+                    id: section.id,
+                    top: section.element.offsetTop,
+                    bottom: section.element.offsetTop + section.element.offsetHeight
+                }));
+
+                let activeSection = null;
+                for (let i = sectionPositions.length - 1; i >= 0; i--) {
+                    if (scrollPosition >= sectionPositions[i].top) {
+                        activeSection = sectionPositions[i];
+                        break;
+                    }
+                }
+
+                navItems.forEach(item => {
+                    const targetId = item.getAttribute('data-target');
+                    item.classList.remove('active');
+                    if (activeSection && targetId === activeSection.id) {
+                        item.classList.add('active');
+                        if (targetId.startsWith('section-')) {
+                            const projectsNavItem = document.querySelector('.section-nav-item[data-target="projects"]');
+                            if (projectsNavItem) projectsNavItem.classList.add('active');
+                        }
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', () => requestAnimationFrame(highlightNavOnScroll));
+            highlightNavOnScroll();
+        });
+    </script>
+
+    <script>
+        // ===== 图片库初始化 =====
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.gallery-toggle-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const galleryId = this.getAttribute('data-gallery');
+                    const gallery = document.getElementById(galleryId);
+                    if (!gallery) return;
+
+                    if (gallery.classList.contains('active')) {
+                        gallery.classList.remove('active');
+                        this.textContent = '查看更多图片 ↓';
+                    } else {
+                        gallery.classList.add('active');
+                        this.textContent = '收起图片 ↑';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.gallery-fold-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const galleryId = this.getAttribute('data-gallery');
+                    const gallery = document.getElementById(galleryId);
+                    const toggleBtn = document.querySelector(`.gallery-toggle-btn[data-gallery="${galleryId}"]`);
+                    if (gallery) {
+                        gallery.classList.remove('active');
+                        if (toggleBtn) toggleBtn.textContent = '查看更多图片 ↓';
+                        toggleBtn && toggleBtn.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+        // ===== 通用灯箱功能 =====
+        document.addEventListener('DOMContentLoaded', function () {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+
+            if (!lightbox || !lightboxImg) return;
+
+            document.querySelectorAll('.gallery-item img').forEach(img => {
+                img.addEventListener('click', function () {
+                    lightboxImg.src = this.src;
+                    if (caption) caption.textContent = this.alt;
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            lightbox.querySelector('.close-lightbox').addEventListener('click', function () {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+
+            lightbox.addEventListener('click', function (e) {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                    lightbox.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // ===== 时间线滚动动画 =====
+        document.addEventListener('DOMContentLoaded', function () {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.querySelectorAll('.timeline-item').forEach(item => {
+                            item.classList.add('animate');
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.work-experience, .education').forEach(el => observer.observe(el));
+        });
+    </script>
+
+    <script>
+        // ===== 鼠标轨迹效果 =====
+        document.addEventListener('mousemove', function (e) {
+            const cursor = document.createElement('div');
+            cursor.className = 'cursor-trail';
+            cursor.style.left = e.pageX + 'px';
+            cursor.style.top = e.pageY + 'px';
+            document.body.appendChild(cursor);
+            setTimeout(() => cursor.remove(), 800);
+        });
+    </script>
+
+    <script>
+        // ===== 鼠标光晕 =====
+        document.addEventListener('DOMContentLoaded', function () {
+            const cursorGlow = document.createElement('div');
+            cursorGlow.className = 'cursor-glow';
+            document.body.appendChild(cursorGlow);
+            document.addEventListener('mousemove', function (e) {
+                cursorGlow.style.left = (e.clientX - 10) + 'px';
+                cursorGlow.style.top = (e.clientY - 10) + 'px';
+            });
+        });
+    </script>
+
+</body>
+</html>
