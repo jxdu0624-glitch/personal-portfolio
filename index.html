@@ -118,7 +118,7 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             grid-gap: 10px;
-            margin-bottom: 30px;
+            margin: 0 auto 30px;
             max-width: 600px;
         }
 
@@ -163,10 +163,10 @@
             transition: transform 0.3s ease;
         }
 
-        .pi-1 { background-color: #2c3e50; background-image: linear-gradient(135deg, #2c3e50, #3498db); }
-        .pi-2 { background-color: #34495e; background-image: linear-gradient(135deg, #34495e, #2ecc71); }
-        .pi-3 { background-color: #2c3e50; background-image: linear-gradient(135deg, #2c3e50, #e74c3c); }
-        .pi-4 { background-color: #34495e; background-image: linear-gradient(135deg, #34495e, #f39c12); }
+        .pi-1 { background-image: url('images/photo-hero-1.svg'); }
+        .pi-2 { background-image: url('images/photo-hero-2.svg'); }
+        .pi-3 { background-image: url('images/photo-hero-3.svg'); }
+        .pi-4 { background-image: url('images/photo-hero-4.svg'); }
 
         .profile-image:hover {
             border: 2px solid #fff;
@@ -269,6 +269,7 @@
             background:
                 linear-gradient(160deg, rgba(123, 199, 255, 0.22), rgba(185, 156, 255, 0.12)),
                 radial-gradient(circle at 50% 20%, rgba(114, 255, 226, 0.18), transparent 34%),
+                url('images/photo-about.svg'),
                 #0b1018;
             background-size: cover;
             background-repeat: no-repeat;
@@ -281,7 +282,7 @@
         }
 
         .about-image::before {
-            content: 'AI\\A Product\\A Manager';
+            content: '';
             white-space: pre;
             position: absolute;
             left: 28px;
@@ -405,9 +406,6 @@
         .timeline-logo {
             width: 50px;
             height: 50px;
-            background-size: contain;
-            background-position: center;
-            background-repeat: no-repeat;
             border-radius: 5px;
             margin-bottom: 10px;
             background: rgba(123, 199, 255, 0.08);
@@ -418,6 +416,14 @@
             font-size: 12px;
             color: var(--blue);
             font-weight: 700;
+        }
+
+        .timeline-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+            display: block;
         }
 
         .timeline-company {
@@ -634,7 +640,7 @@
             border-radius: 18px;
             border: 1px solid var(--line);
             padding: 16px;
-            height: 300px;
+            min-height: 300px;
         }
 
         .project-diagram2 {
@@ -652,16 +658,30 @@
         }
 
         .project-image {
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
             height: 250px;
             border-radius: 3px;
+            overflow: hidden;
             background: linear-gradient(135deg, #1a1a2e, #16213e);
         }
 
         .project-image-tall {
             height: 300px;
+        }
+
+        .project-image img,
+        .metric-image {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .metric-card {
+            height: 300px;
+            overflow: hidden;
+            border-radius: 18px;
+            border: 1px solid rgba(123, 199, 255, 0.18);
+            background: rgba(255, 255, 255, 0.035);
         }
 
         /* ===== 图片库样式 ===== */
@@ -1221,6 +1241,12 @@
     <section id="header">
         <div class="hero-shell">
             <div class="hero-kicker">AI Product Manager Portfolio</div>
+            <div class="profile-grid" aria-label="个人形象矩阵">
+                <div class="profile-image pi-1"></div>
+                <div class="profile-image pi-2"></div>
+                <div class="profile-image pi-3"></div>
+                <div class="profile-image pi-4"></div>
+            </div>
             <h1 class="author-name">杜嘉鑫</h1>
             <p><span style="color: #dce8f5;">武汉大学 27届硕士｜AI 产品经理｜可立即到岗</span></p>
             <p style="margin-top: 8px;"><span style="color: #98a7b8;">以终为始｜知彼解己｜不断更新</span></p>
@@ -1289,7 +1315,7 @@
                     <h2 class="timeline-heading">⚒ 工作经历</h2>
                     <div class="timeline">
                         <div class="timeline-item">
-                            <div class="timeline-logo">JD</div>
+                            <div class="timeline-logo"><img src="images/logo-jd.svg" alt="京东 JoyInside Logo"></div>
                             <div class="timeline-company"><span style="color: #b3ddff;">京东 JoyInside</span></div>
                             <div class="timeline-period">2026年01月-至今</div>
                             <div class="timeline-company">AI 产品经理</div>
@@ -1297,7 +1323,7 @@
                             <div class="timeline-skills">关键词: AI硬件, PaaS平台, 智能体配置, RAG, 国际化</div>
                         </div>
                         <div class="timeline-item">
-                            <div class="timeline-logo">MT</div>
+                            <div class="timeline-logo"><img src="images/logo-mt.svg" alt="美团 Logo"></div>
                             <div class="timeline-company"><span style="color: #b3ddff;">美团 到店餐饮商家产品</span></div>
                             <div class="timeline-period">2025年07月-2026年01月</div>
                             <div class="timeline-company">AI 产品经理</div>
@@ -1305,7 +1331,7 @@
                             <div class="timeline-skills">关键词: 商家产品, AI Agent, OCR, 评价诊断, 数据可视化</div>
                         </div>
                         <div class="timeline-item">
-                            <div class="timeline-logo">XY</div>
+                            <div class="timeline-logo"><img src="images/logo-xy.svg" alt="武汉乡遇 Logo"></div>
                             <div class="timeline-company"><span style="color: #b3ddff;">武汉乡遇企业管理有限公司</span></div>
                             <div class="timeline-period">2024年05月-2024年09月</div>
                             <div class="timeline-company">产品经理</div>
@@ -1313,7 +1339,7 @@
                             <div class="timeline-skills">关键词: Prompt调优, BI看板, SQL, 商家经营, 评论治理</div>
                         </div>
                         <div class="timeline-item">
-                            <div class="timeline-logo">CM</div>
+                            <div class="timeline-logo"><img src="images/logo-cm.svg" alt="中国移动 Logo"></div>
                             <div class="timeline-company"><span style="color: #b3ddff;">中国移动武汉分公司</span></div>
                             <div class="timeline-period">2023年06月-2023年10月</div>
                             <div class="timeline-company">数据产品经理</div>
@@ -1326,7 +1352,7 @@
                     <h2 class="timeline-heading">🎓 教育经历</h2>
                     <div class="timeline">
                         <div class="timeline-item">
-                            <div class="timeline-logo">WHU</div>
+                            <div class="timeline-logo"><img src="images/logo-whu.svg" alt="武汉大学 Logo"></div>
                             <div class="timeline-company"><span style="color: #ca92ff;">武汉大学</span></div>
                             <div class="timeline-period">2024年09月-2027年06月</div>
                             <div class="timeline-position">硕士 电子商务</div>
@@ -1335,7 +1361,7 @@
                     </div>
                     <div class="timeline" style="margin-top: 30px;">
                         <div class="timeline-item">
-                            <div class="timeline-logo">WHU</div>
+                            <div class="timeline-logo"><img src="images/logo-whu.svg" alt="武汉大学 Logo"></div>
                             <div class="timeline-company"><span style="color: #ca92ff;">武汉大学</span></div>
                             <div class="timeline-period">2020年09月-2024年06月</div>
                             <div class="timeline-position">本科 电子商务</div>
@@ -1413,15 +1439,15 @@
                 <div class="project-content">
                     <div class="project-diagram">
                         <div class="project-diagram-title">产品链路：硬件接入 → 配网 → 玩法 → AI评测</div>
-                        <div class="project-image"></div>
+                        <div class="project-image"><img src="images/project1-cover.svg" alt="JoyInside AI 星球小程序封面"></div>
                     </div>
-                    <div class="placeholder-area">接入周期 2-3 周 → 3-5 天｜配网成功率 90%+｜DAU 活跃度 +40pp</div>
+                    <div class="metric-card"><img class="metric-image" src="images/metric-project1.svg" alt="JoyInside 项目指标卡片"></div>
                     <div class="gallery-container">
                         <button class="gallery-toggle-btn" data-gallery="gallery1">查看更多图片 ↓</button>
                         <div id="gallery1" class="image-gallery">
-                            <div class="gallery-item"><img src="https://placehold.co/400x300/1a1a2e/3498db?text=Device+Protocol" alt="设备协议标准化"></div>
-                            <div class="gallery-item"><img src="https://placehold.co/400x300/16213e/2ecc71?text=Gameplay+Engine" alt="通用玩法引擎"></div>
-                            <div class="gallery-item"><img src="https://placehold.co/400x300/0f3460/e74c3c?text=AI+Evaluation" alt="AI评测闭环"></div>
+                            <div class="gallery-item"><img src="images/project1-detail-1.svg" alt="设备协议标准化"></div>
+                            <div class="gallery-item"><img src="images/project1-detail-2.svg" alt="通用玩法引擎"></div>
+                            <div class="gallery-item"><img src="images/project1-detail-3.svg" alt="AI评测闭环"></div>
                             <div class="gallery-fold-wrapper">
                                 <button class="gallery-fold-btn" data-gallery="gallery1">收起图片 ↑</button>
                             </div>
@@ -1451,15 +1477,15 @@
                 <div class="project-content">
                     <div class="project-diagram">
                         <div class="project-diagram-title">平台能力：入驻审核 → 设备接入 → 智能体搭建 → 测试调优</div>
-                        <div class="project-image project-image-tall"></div>
+                        <div class="project-image project-image-tall"><img src="images/project2-cover.svg" alt="硬件智能体 PaaS 平台封面"></div>
                     </div>
-                    <div class="placeholder-area">释放 60%+ 定制化研发能力｜支持业务方 0 代码搭建语音智能体｜沉淀 50+ 标杆项目</div>
+                    <div class="metric-card"><img class="metric-image" src="images/metric-project2.svg" alt="硬件智能体 PaaS 平台指标卡片"></div>
                     <div class="gallery-container">
                         <button class="gallery-toggle-btn" data-gallery="gallery2">查看更多图片 ↓</button>
                         <div id="gallery2" class="image-gallery">
-                            <div class="gallery-item"><img src="https://placehold.co/400x300/1a1a2e/3498db?text=Agent+Builder" alt="智能体搭建工作台"></div>
-                            <div class="gallery-item"><img src="https://placehold.co/400x300/16213e/2ecc71?text=Device+Access" alt="设备接入流程"></div>
-                            <div class="gallery-item"><img src="https://placehold.co/400x300/0f3460/e74c3c?text=Testing+Workflow" alt="测试调优流程"></div>
+                            <div class="gallery-item"><img src="images/project2-detail-1.svg" alt="智能体搭建工作台"></div>
+                            <div class="gallery-item"><img src="images/project2-detail-2.svg" alt="设备接入流程"></div>
+                            <div class="gallery-item"><img src="images/project2-detail-3.svg" alt="测试调优流程"></div>
                             <div class="gallery-fold-wrapper">
                                 <button class="gallery-fold-btn" data-gallery="gallery2">收起图片 ↑</button>
                             </div>
@@ -1489,18 +1515,18 @@
                 <div class="project-content">
                     <div class="project-diagram">
                         <div class="project-diagram-title">诊断链路：评价数据 → AI解析 → 经营建议 → 任务转化</div>
-                        <div class="project-image project-image-tall"></div>
+                        <div class="project-image project-image-tall"><img src="images/project3-cover.svg" alt="商家评价 AI 诊断产品封面"></div>
                     </div>
-                    <div class="placeholder-area">诊断采纳率 38%（+13pp）｜任务完成率 +20%｜核心功能使用率 65%</div>
+                    <div class="metric-card"><img class="metric-image" src="images/metric-project3.svg" alt="商家评价 AI 诊断指标卡片"></div>
                     <div class="gallery-container">
                         <button class="gallery-toggle-btn" data-gallery="gallery3">查看更多图片 ↓</button>
                         <div id="gallery3" class="image-gallery">
-                            <div class="gallery-item"><img src="https://placehold.co/400x300/1a1a2e/3498db?text=AI+Diagnosis" alt="AI评价诊断"></div>
-                            <div class="gallery-item"><img src="https://placehold.co/400x300/16213e/2ecc71?text=Competitor+View" alt="同行对比视图"></div>
-                            <div class="gallery-item"><img src="https://placehold.co/400x300/0f3460/e74c3c?text=Merchant+Task" alt="商家优化任务"></div>
-                            <div class="gallery-item"><img src="https://placehold.co/400x300/2c3e50/f39c12?text=Appeal+Flow" alt="申诉流程重构"></div>
-                            <div class="gallery-item"><img src="https://placehold.co/400x300/34495e/9b59b6?text=Metric+Dashboard" alt="指标看板"></div>
-                            <div class="gallery-item"><img src="https://placehold.co/400x300/1a1a2e/1abc9c?text=Badcase+Loop" alt="Badcase闭环"></div>
+                            <div class="gallery-item"><img src="images/project3-detail-1.svg" alt="AI评价诊断"></div>
+                            <div class="gallery-item"><img src="images/project3-detail-2.svg" alt="同行对比视图"></div>
+                            <div class="gallery-item"><img src="images/project3-detail-3.svg" alt="商家优化任务"></div>
+                            <div class="gallery-item"><img src="images/project3-detail-4.svg" alt="申诉流程重构"></div>
+                            <div class="gallery-item"><img src="images/project3-detail-5.svg" alt="指标看板"></div>
+                            <div class="gallery-item"><img src="images/project3-detail-6.svg" alt="Badcase闭环"></div>
                             <div class="gallery-fold-wrapper">
                                 <button class="gallery-fold-btn" data-gallery="gallery3">收起图片 ↑</button>
                             </div>

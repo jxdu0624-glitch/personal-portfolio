@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#090b10"/>
+        <stop offset="48%" stop-color="#121827"/>
+        <stop offset="100%" stop-color="#070a12"/>
+      </linearGradient>
+      <radialGradient id="orb1" cx="22%" cy="12%" r="50%">
+        <stop offset="0%" stop-color="#72ffe2" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#72ffe2" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="orb2" cx="88%" cy="18%" r="48%">
+        <stop offset="0%" stop-color="#b99cff" stop-opacity="0.26"/>
+        <stop offset="100%" stop-color="#b99cff" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="24" stdDeviation="32" flood-color="#000" flood-opacity="0.42"/>
+      </filter>
+    </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#orb1)"/>
+  <rect width="1200" height="800" fill="url(#orb2)"/>
+  <rect x="70" y="62" width="1060" height="676" rx="32" fill="#101620" stroke="#274158" stroke-opacity="0.8" filter="url(#shadow)"/>
+  <rect x="70" y="62" width="1060" height="66" rx="32" fill="#151d2a"/>
+  <circle cx="108" cy="96" r="8" fill="#ff6b7a"/><circle cx="134" cy="96" r="8" fill="#f0cf8a"/><circle cx="160" cy="96" r="8" fill="#72ffe2"/>
+  <text x="600" y="103" text-anchor="middle" font-family="Inter, PingFang SC, Arial" font-size="19" fill="#eaf4ff" font-weight="700">Badcase 闭环</text>
+  <text x="96" y="165" font-family="Inter, PingFang SC, Arial" font-size="18" fill="#8ea0b8">问题反馈 / 标注 / 修正 / 复盘</text><rect x="96" y="188" width="210" height="504" rx="22" fill="#0b111b" stroke="#23354a"/>
+<text x="124" y="232" font-family="Inter, PingFang SC, Arial" font-size="22" fill="#72ffe2" font-weight="800">Badcase</text><rect x="122" y="280" width="154" height="34" rx="10" fill="#1a2534" opacity="1"/><text x="144" y="303" font-family="Inter, PingFang SC, Arial" font-size="15" fill="#cfe7ff">总览</text><rect x="122" y="338" width="154" height="34" rx="10" fill="#72ffe2" opacity="0.20"/><text x="144" y="361" font-family="Inter, PingFang SC, Arial" font-size="15" fill="#cfe7ff">配置</text><rect x="122" y="396" width="154" height="34" rx="10" fill="#1a2534" opacity="1"/><text x="144" y="419" font-family="Inter, PingFang SC, Arial" font-size="15" fill="#cfe7ff">数据</text><rect x="122" y="454" width="154" height="34" rx="10" fill="#1a2534" opacity="1"/><text x="144" y="477" font-family="Inter, PingFang SC, Arial" font-size="15" fill="#cfe7ff">评测</text><rect x="122" y="512" width="154" height="34" rx="10" fill="#1a2534" opacity="1"/><text x="144" y="535" font-family="Inter, PingFang SC, Arial" font-size="15" fill="#cfe7ff">发布</text><rect x="342" y="188" width="210" height="118" rx="20" fill="#121b29" stroke="#293f58"/><text x="366" y="238" font-family="Inter, Arial" font-size="34" fill="#72ffe2" font-weight="900">92.4%</text><text x="366" y="272" font-family="Inter, PingFang SC, Arial" font-size="15" fill="#9fb0c3">核心指标</text><rect x="582" y="188" width="210" height="118" rx="20" fill="#121b29" stroke="#293f58"/><text x="606" y="238" font-family="Inter, Arial" font-size="34" fill="#72ffe2" font-weight="900">3.8d</text><text x="606" y="272" font-family="Inter, PingFang SC, Arial" font-size="15" fill="#9fb0c3">核心指标</text><rect x="822" y="188" width="210" height="118" rx="20" fill="#121b29" stroke="#293f58"/><text x="846" y="238" font-family="Inter, Arial" font-size="34" fill="#72ffe2" font-weight="900">50+</text><text x="846" y="272" font-family="Inter, PingFang SC, Arial" font-size="15" fill="#9fb0c3">核心指标</text><rect x="342" y="336" width="510" height="356" rx="22" fill="#101722" stroke="#293f58"/><rect x="382" y="558" width="32" height="82" rx="9" fill="#72ffe2" opacity="0.34"/><rect x="442" y="508" width="32" height="132" rx="9" fill="#72ffe2" opacity="0.41000000000000003"/><rect x="502" y="542" width="32" height="98" rx="9" fill="#72ffe2" opacity="0.48000000000000004"/><rect x="562" y="464" width="32" height="176" rx="9" fill="#72ffe2" opacity="0.55"/><rect x="622" y="496" width="32" height="144" rx="9" fill="#72ffe2" opacity="0.6200000000000001"/><rect x="682" y="414" width="32" height="226" rx="9" fill="#72ffe2" opacity="0.6900000000000001"/><rect x="742" y="444" width="32" height="196" rx="9" fill="#72ffe2" opacity="0.76"/><polyline points="382,560 442,500 502,524 562,438 622,468 682,368 742,410" fill="none" stroke="#eef7ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"/><rect x="878" y="336" width="224" height="356" rx="22" fill="#101722" stroke="#293f58"/><rect x="902" y="374" width="176" height="44" rx="12" fill="#192436"/><circle cx="924" cy="396" r="8" fill="#72ffe2"/><text x="944" y="402" font-family="Inter, PingFang SC, Arial" font-size="14" fill="#dce8f5">问题收集</text><rect x="902" y="446" width="176" height="44" rx="12" fill="#192436"/><circle cx="924" cy="468" r="8" fill="#72ffe2"/><text x="944" y="474" font-family="Inter, PingFang SC, Arial" font-size="14" fill="#dce8f5">原因归因</text><rect x="902" y="518" width="176" height="44" rx="12" fill="#192436"/><circle cx="924" cy="540" r="8" fill="#72ffe2"/><text x="944" y="546" font-family="Inter, PingFang SC, Arial" font-size="14" fill="#dce8f5">修复方案</text><rect x="902" y="590" width="176" height="44" rx="12" fill="#192436"/><circle cx="924" cy="612" r="8" fill="#72ffe2"/><text x="944" y="618" font-family="Inter, PingFang SC, Arial" font-size="14" fill="#dce8f5">复盘看板</text></svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+<rect width="200" height="200" rx="42" fill="#101620"/>
+<circle cx="100" cy="88" r="58" fill="#72ffe2" opacity="0.18"/>
+<text x="100" y="102" text-anchor="middle" font-family="Inter, Arial" font-size="48" fill="#72ffe2" font-weight="900">XY</text>
+<text x="100" y="143" text-anchor="middle" font-family="Inter, Arial" font-size="18" fill="#dce8f5">Startup</text>
+</svg>
