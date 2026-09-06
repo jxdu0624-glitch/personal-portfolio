@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+<rect width="900" height="620" rx="28" fill="#0b111b"/>
+<rect x="44" y="44" width="812" height="532" rx="26" fill="#101620" stroke="#2c4158"/>
+<text x="82" y="112" font-family="Inter, PingFang SC, Arial" font-size="30" fill="#dce8f5" font-weight="800">收入增量归因漏斗</text>
+<text x="82" y="160" font-family="Inter, PingFang SC, Arial" font-size="18" fill="#9fb0c3">按任务下发、有效触达、意向确认、投广交易建立可观测链路。</text>
+<g font-family="Inter, PingFang SC, Arial" font-size="18" fill="#dce8f5">
+  <rect x="110" y="232" width="680" height="64" rx="16" fill="#162235" stroke="#35506b"/><text x="450" y="273" text-anchor="middle">任务下发</text>
+  <rect x="160" y="326" width="580" height="64" rx="16" fill="#162235" stroke="#35506b"/><text x="450" y="367" text-anchor="middle">AI 外呼 / 私域 / 企微触达</text>
+  <rect x="220" y="420" width="460" height="64" rx="16" fill="#162235" stroke="#35506b"/><text x="450" y="461" text-anchor="middle">投广转化</text>
+  <rect x="290" y="514" width="320" height="46" rx="16" fill="#102033" stroke="#7bc7ff" stroke-opacity="0.8"/><text x="450" y="545" text-anchor="middle" fill="#7bc7ff" font-weight="800">收入增长</text>
+</g>
+</svg>
